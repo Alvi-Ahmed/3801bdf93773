@@ -1,0 +1,222 @@
+### Device Vital Monitor API - Test Requests
+
+@baseUrl = http://localhost:5000
+@contentType = application/json
+
+### 1. Health Check - Get Swagger
+GET {{baseUrl}}/swagger/index.html
+
+###
+
+### 2. POST - Create a vital entry
+POST {{baseUrl}}/api/vitals
+Content-Type: {{contentType}}
+
+{
+  "device_id": "device-001",
+  "timestamp": "2026-01-29T10:30:00Z",
+  "thermal_value": 2,
+  "battery_level": 85,
+  "memory_usage": 60
+}
+
+###
+
+### 3. POST - Create another vital entry
+POST {{baseUrl}}/api/vitals
+Content-Type: {{contentType}}
+
+{
+  "device_id": "device-001",
+  "timestamp": "2026-01-29T10:35:00Z",
+  "thermal_value": 1,
+  "battery_level": 83,
+  "memory_usage": 65
+}
+
+###
+
+### 4. POST - Create vital entry for different device
+POST {{baseUrl}}/api/vitals
+Content-Type: {{contentType}}
+
+{
+  "device_id": "device-002",
+  "timestamp": "2026-01-29T10:30:00Z",
+  "thermal_value": 3,
+  "battery_level": 15,
+  "memory_usage": 90
+}
+
+###
+
+### 5. POST - Test validation error (thermal_value > 3)
+POST {{baseUrl}}/api/vitals
+Content-Type: {{contentType}}
+
+{
+  "device_id": "device-001",
+  "timestamp": "2026-01-29T10:40:00Z",
+  "thermal_value": 5,
+  "battery_level": 80,
+  "memory_usage": 55
+}
+
+###
+
+### 6. POST - Test validation error (battery_level > 100)
+POST {{baseUrl}}/api/vitals
+Content-Type: {{contentType}}
+
+{
+  "device_id": "device-001",
+  "timestamp": "2026-01-29T10:40:00Z",
+  "thermal_value": 2,
+  "battery_level": 150,
+  "memory_usage": 55
+}
+
+###
+
+### 7. POST - Test duplicate entry (should return 409 Conflict)
+POST {{baseUrl}}/api/vitals
+Content-Type: {{contentType}}
+
+{
+  "device_id": "device-001",
+  "timestamp": "2026-01-29T10:30:00Z",
+  "thermal_value": 2,
+  "battery_level": 85,
+  "memory_usage": 60
+}
+
+###
+
+### 8. GET - Retrieve all vitals (default: last 30 days, limit 100)
+GET {{baseUrl}}/api/vitals
+
+###
+
+### 9. GET - Retrieve vitals for specific device
+GET {{baseUrl}}/api/vitals?device_id=device-001
+
+###
+
+### 10. GET - Retrieve vitals with date range
+GET {{baseUrl}}/api/vitals?start_date=2026-01-29T00:00:00Z&end_date=2026-01-29T23:59:59Z
+
+###
+
+### 11. GET - Retrieve vitals with limit
+GET {{baseUrl}}/api/vitals?limit=10
+
+###
+
+### 12. GET - Retrieve vitals with all filters
+GET {{baseUrl}}/api/vitals?device_id=device-001&start_date=2026-01-29T00:00:00Z&end_date=2026-01-29T23:59:59Z&limit=50
+
+###
+
+### 13. GET - Analytics for all devices
+GET {{baseUrl}}/api/vitals/analytics
+
+###
+
+### 14. GET - Analytics for specific device
+GET {{baseUrl}}/api/vitals/analytics?device_id=device-001
+
+###
+
+### 15. GET - Analytics with date range
+GET {{baseUrl}}/api/vitals/analytics?start_date=2026-01-01T00:00:00Z&end_date=2026-01-29T23:59:59Z
+
+###
+
+### 16. GET - Analytics for specific device with date range
+GET {{baseUrl}}/api/vitals/analytics?device_id=device-001&start_date=2026-01-29T00:00:00Z&end_date=2026-01-29T23:59:59Z
+
+###
+
+### 17. POST - Create multiple entries for analytics testing
+POST {{baseUrl}}/api/vitals
+Content-Type: {{contentType}}
+
+{
+  "device_id": "device-analytics",
+  "timestamp": "2026-01-29T09:00:00Z",
+  "thermal_value": 0,
+  "battery_level": 100,
+  "memory_usage": 45
+}
+
+###
+
+POST {{baseUrl}}/api/vitals
+Content-Type: {{contentType}}
+
+{
+  "device_id": "device-analytics",
+  "timestamp": "2026-01-29T09:05:00Z",
+  "thermal_value": 1,
+  "battery_level": 95,
+  "memory_usage": 50
+}
+
+###
+
+POST {{baseUrl}}/api/vitals
+Content-Type: {{contentType}}
+
+{
+  "device_id": "device-analytics",
+  "timestamp": "2026-01-29T09:10:00Z",
+  "thermal_value": 2,
+  "battery_level": 85,
+  "memory_usage": 85
+}
+
+###
+
+POST {{baseUrl}}/api/vitals
+Content-Type: {{contentType}}
+
+{
+  "device_id": "device-analytics",
+  "timestamp": "2026-01-29T09:15:00Z",
+  "thermal_value": 3,
+  "battery_level": 75,
+  "memory_usage": 90
+}
+
+###
+
+POST {{baseUrl}}/api/vitals
+Content-Type: {{contentType}}
+
+{
+  "device_id": "device-analytics",
+  "timestamp": "2026-01-29T09:20:00Z",
+  "thermal_value": 2,
+  "battery_level": 18,
+  "memory_usage": 60
+}
+
+###
+
+POST {{baseUrl}}/api/vitals
+Content-Type: {{contentType}}
+
+{
+  "device_id": "device-analytics",
+  "timestamp": "2026-01-29T09:25:00Z",
+  "thermal_value": 1,
+  "battery_level": 85,
+  "memory_usage": 55
+}
+
+###
+
+### 18. GET - Analytics after creating test data
+GET {{baseUrl}}/api/vitals/analytics?device_id=device-analytics
+
+###

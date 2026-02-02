@@ -1,0 +1,67 @@
+# Flutter / Dart
+device_vital_monitor_flutter_app/.dart_tool/
+device_vital_monitor_flutter_app/build/
+device_vital_monitor_flutter_app/.flutter-plugins
+device_vital_monitor_flutter_app/.flutter-plugins-dependencies
+device_vital_monitor_flutter_app/.packages
+device_vital_monitor_flutter_app/pubspec.lock
+
+# iOS
+device_vital_monitor_flutter_app/ios/Pods/
+device_vital_monitor_flutter_app/ios/.symlinks/
+device_vital_monitor_flutter_app/ios/Flutter/Flutter.framework
+device_vital_monitor_flutter_app/ios/Flutter/Flutter.podspec
+device_vital_monitor_flutter_app/ios/.generated/
+device_vital_monitor_flutter_app/ios/Runner/GeneratedPluginRegistrant.*
+
+# Android
+device_vital_monitor_flutter_app/android/.gradle/
+device_vital_monitor_flutter_app/android/gradle/
+device_vital_monitor_flutter_app/android/local.properties
+device_vital_monitor_flutter_app/android/app/debug/
+device_vital_monitor_flutter_app/android/app/profile/
+device_vital_monitor_flutter_app/android/app/release/
+
+# Web
+device_vital_monitor_flutter_app/web/
+
+# macOS
+device_vital_monitor_flutter_app/macos/Pods/
+device_vital_monitor_flutter_app/macos/.symlinks/
+
+# Windows
+device_vital_monitor_flutter_app/windows/flutter/ephemeral/
+
+# Linux
+device_vital_monitor_flutter_app/linux/flutter/ephemeral/
+
+# .NET / C#
+device_vital_monitor_server/device_vital_monitor_server/bin/
+device_vital_monitor_server/device_vital_monitor_server/obj/
+device_vital_monitor_server/device_vital_monitor_server.Tests/bin/
+device_vital_monitor_server/device_vital_monitor_server.Tests/obj/
+device_vital_monitor_server/.vs/
+*.user
+*.suo
+*.cache
+
+# Database
+device_vital_monitor_server/device_vital_monitor_server/DeviceVitalMonitor.db
+device_vital_monitor_server/device_vital_monitor_server/DeviceVitalMonitor.db-shm
+device_vital_monitor_server/device_vital_monitor_server/DeviceVitalMonitor.db-wal
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
